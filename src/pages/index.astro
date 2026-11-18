@@ -1,0 +1,28 @@
+---
+// index.astro — Otto Crate Solver home.
+// Montagem da página: navegação, uma única <main> e as seções em ordem de leitura.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import Hero from '../components/Hero.astro';
+import Roi from '../components/Roi.astro';
+import MarketProof from '../components/MarketProof.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import OfferCta from '../components/OfferCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const title = 'Otto Crate Solver — Design fine-art crates in minutes, not days';
+const description =
+	'Otto turns moving artwork lists into quote-ready 3D crate designs in 30–45 minutes — not 2–6 hours. 30%+ productivity, 775% ROI, 30-day trial for galleries, museums and fine-art shippers.';
+---
+
+<BaseLayout title={title} description={description} canonical="https://ottocratesolver.com/">
+	<SiteNav />
+	<main id="conteudo">
+		<Hero />
+		<Roi />
+		<MarketProof />
+		<CaseStudy />
+		<OfferCta />
+	</main>
+	<SiteFooter />
+</BaseLayout>
