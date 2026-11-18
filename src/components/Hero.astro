@@ -1,0 +1,495 @@
+---
+// Hero.astro — Otto Crate Solver
+// Única seção com o <h1> da página (AC-001 / AC-010).
+// Composição: blueprint / engenharia de fine art, CSS grid, tipografia clamp().
+---
+
+<section class="hero" id="top" aria-label="Otto Crate Solver — fine-art crate design in minutes">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">
+        <span class="hero__eyebrow-mark" aria-hidden="true"></span>
+        OTTO CRATE SOLVER <span aria-hidden="true">//</span> FINE-ART CRATE DESIGN
+      </p>
+
+      <h1 class="hero__title">
+        Design fine-art crates in minutes — <em>not after midnight.</em>
+      </h1>
+
+      <p class="hero__sub">
+        Your artwork list changed again — three days before shipment. Every revision
+        means re-drawing crates, re-quoting agents and airlines, and re-sending the
+        same spreadsheet into the void. Otto turns a moving list into a finished,
+        quote-ready crate design in one pass, so the rework stops eating your week.
+      </p>
+
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="mailto:j.souza@ottocratesolver.com">
+          Book a 10-minute demo
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="#roi">
+          See the numbers
+          <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <p class="hero__microcopy">
+        A short, honest conversation — your lists, your deadlines, your call.
+      </p>
+
+      <ul class="metrics" aria-label="Otto by the numbers">
+        <li class="metrics__item">
+          <span class="metrics__value">30–45 minutes</span>
+          <span class="metrics__label">from artwork list to quote-ready crate design</span>
+        </li>
+        <li class="metrics__item">
+          <span class="metrics__value metrics__value--muted">2–6 hours</span>
+          <span class="metrics__label">the manual re-draw it replaces</span>
+        </li>
+        <li class="metrics__item">
+          <span class="metrics__value">30%+</span>
+          <span class="metrics__label">productivity gain across the design workflow</span>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="sheet" aria-labelledby="sheet-caption">
+      <div class="sheet__frame">
+        <div class="sheet__corner sheet__corner--tl" aria-hidden="true"></div>
+        <div class="sheet__corner sheet__corner--tr" aria-hidden="true"></div>
+        <div class="sheet__corner sheet__corner--bl" aria-hidden="true"></div>
+        <div class="sheet__corner sheet__corner--br" aria-hidden="true"></div>
+
+        <div class="sheet__meta" aria-hidden="true">
+          <span>DWG NO. OTTO-001</span>
+          <span>SCALE 1:20</span>
+          <span>SHEET 01/01</span>
+        </div>
+
+        <div class="sheet__drawing">
+          <img
+            class="sheet__tool"
+            src="/images/clamp-tool-removebg-preview.png"
+            alt="Heavy-duty bar clamp, the fine-art crate builder's essential tool, isolated on a blueprint drawing sheet"
+            width="420"
+            height="594"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="sheet__tag sheet__tag--a" aria-hidden="true">A · CASE FRAME</span>
+          <span class="sheet__tag sheet__tag--b" aria-hidden="true">B · FOAM / BRACING</span>
+        </div>
+
+        <figcaption class="sheet__caption" id="sheet-caption">
+          <span class="sheet__caption-title">FINE-ART CRATE — GENERAL ARRANGEMENT</span>
+          <span class="sheet__caption-sub">
+            Measured against the list you have today — and the one arriving tomorrow.
+          </span>
+        </figcaption>
+      </div>
+
+      <div class="sheet__stamp" aria-hidden="true">
+        <span class="sheet__stamp-top">OTTO</span>
+        <span class="sheet__stamp-bottom">DESIGNED, NOT REDRAWN</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--fg);
+    padding-block: clamp(3rem, 8vh, 6.5rem) clamp(3.5rem, 9vh, 7rem);
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* Soft accent glow to lift the blueprint grid — pure atmosphere, behind content. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: auto -20% -35% auto;
+    width: min(60vw, 720px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    max-width: 76rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  /* ---------- Copy column ---------- */
+
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 clamp(1.1rem, 2.5vh, 1.75rem);
+    font-family: var(--font-condensed);
+    font-size: clamp(0.68rem, 0.62rem + 0.3vw, 0.8rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .hero__eyebrow-mark {
+    width: 2.25rem;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+
+  .hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 1.35rem + 5.4vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+
+  .hero__title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero__sub {
+    max-width: 34rem;
+    margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 0.92rem + 0.4vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--fg-muted);
+  }
+
+  /* ---------- CTAs ---------- */
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: clamp(1.5rem, 3.5vh, 2.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.08rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    padding: 0.95rem 1.5rem;
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .btn__arrow {
+    transition: transform 180ms ease;
+  }
+
+  .btn:hover .btn__arrow {
+    transform: translateX(4px);
+  }
+
+  .btn:hover .btn__arrow--down {
+    transform: translateY(3px);
+  }
+
+  /* Dark text on brand pink (#141E30 on #FC007A ≈ 4.6:1 — AA for bold text) */
+  .btn--primary {
+    background: var(--accent);
+    color: #141e30;
+    border: 1px solid var(--accent);
+    box-shadow: 0 10px 34px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 44px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--line);
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero__microcopy {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+    opacity: 0.85;
+  }
+
+  /* ---------- Metrics strip ---------- */
+
+  .metrics {
+    list-style: none;
+    margin: clamp(1.75rem, 4vh, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .metrics__item {
+    padding: clamp(0.75rem, 1.4vw, 1.15rem) clamp(0.75rem, 1.6vw, 1.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .metrics__item + .metrics__item {
+    border-left: 1px solid var(--line);
+  }
+
+  .metrics__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.15rem, 0.8rem + 1.6vw, 1.7rem);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .metrics__value--muted {
+    color: var(--fg-muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+
+  .metrics__label {
+    font-family: var(--font-body);
+    font-size: clamp(0.66rem, 0.6rem + 0.25vw, 0.78rem);
+    line-height: 1.4;
+    color: var(--fg-muted);
+  }
+
+  /* ---------- Drawing sheet (visual) ---------- */
+
+  .sheet {
+    position: relative;
+    margin: 0;
+  }
+
+  .sheet__frame {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background:
+      linear-gradient(color-mix(in srgb, var(--accent-2, #003852) 55%, transparent), color-mix(in srgb, var(--accent-2, #003852) 55%, transparent)),
+      var(--bg-2);
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 1px color-mix(in srgb, var(--fg) 4%, transparent);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    overflow: hidden;
+  }
+
+  .sheet__corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--accent);
+    opacity: 0.9;
+  }
+
+  .sheet__corner--tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+  .sheet__corner--tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+  .sheet__corner--bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+  .sheet__corner--br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+  .sheet__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-condensed);
+    font-size: clamp(0.55rem, 0.5rem + 0.2vw, 0.68rem);
+    letter-spacing: 0.18em;
+    color: var(--fg-muted);
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 0.6rem;
+  }
+
+  .sheet__drawing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  .sheet__tool {
+    width: clamp(140px, 38%, 230px);
+    height: auto;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+  }
+
+  .sheet__tag {
+    position: absolute;
+    font-family: var(--font-condensed);
+    font-size: clamp(0.55rem, 0.5rem + 0.2vw, 0.7rem);
+    letter-spacing: 0.16em;
+    color: var(--fg);
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    padding: 0.3rem 0.5rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .sheet__tag::before {
+    content: "";
+    display: inline-block;
+    width: 1.4rem;
+    height: 1px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: 0.4rem;
+  }
+
+  .sheet__tag--a { top: 22%; left: 4%; }
+  .sheet__tag--b { bottom: 26%; right: 3%; }
+
+  .sheet__caption {
+    border-top: 1px dashed var(--line);
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .sheet__caption-title {
+    font-family: var(--font-condensed);
+    font-size: clamp(0.68rem, 0.6rem + 0.3vw, 0.82rem);
+    letter-spacing: 0.18em;
+    color: var(--fg);
+  }
+
+  .sheet__caption-sub {
+    font-family: var(--font-body);
+    font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+    color: var(--fg-muted);
+    line-height: 1.45;
+  }
+
+  .sheet__stamp {
+    position: absolute;
+    right: clamp(-0.5rem, -1vw, -1.25rem);
+    top: -1.1rem;
+    rotate: 6deg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    padding: 0.35rem 0.7rem;
+    font-family: var(--font-condensed);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .sheet__stamp-top {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+
+  .sheet__stamp-bottom {
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    color: var(--fg-muted);
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .sheet {
+      max-width: 26rem;
+      margin-inline: auto;
+      width: 100%;
+      order: -1;
+    }
+
+    .sheet__tool {
+      width: clamp(120px, 42vw, 180px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding-inline: 1rem;
+    }
+
+    .hero__ctas .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .metrics__item + .metrics__item {
+      border-left: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .metrics__value {
+      white-space: normal;
+    }
+
+    .sheet__stamp {
+      right: 0.25rem;
+      top: -0.9rem;
+      rotate: 4deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn__arrow {
+      transition: none;
+    }
+
+    .btn:hover,
+    .btn--primary:hover,
+    .btn--ghost:hover {
+      transform: none;
+    }
+  }
+</style>
