@@ -1,7 +1,7 @@
 # Spec: Remake da página inicial da Otto — Astro + Cloudflare, WCAG 2.1 AA
 
 > feature: web-page
-> status: rascunho
+> status: auditada
 
 ## Contexto
 
