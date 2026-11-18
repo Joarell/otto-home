@@ -1,5 +1,5 @@
 {
-  "testCommand": "npx astro build && npx vitest run --reporter=tap",
+  "testCommand": "bunx astro build && bunx vitest run --reporter=tap",
   "reporter": "tap",
   "testGlobs": [
     "test/**",

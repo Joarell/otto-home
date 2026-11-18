@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "deploy": "wrangler deploy",
-    "dev": "yarn astro dev",
+    "dev": "astro dev",
     "start": "wrangler dev",
-    "build": "yarn astro build",
+    "build": "astro build",
     "test": "vitest",
     "cf-typegen": "wrangler types"
   },

@@ -1,15 +1,15 @@
 {
   "feature": "web-page",
-  "timestamp": "2026-11-18T22:16:18.109Z",
-  "gitRev": "dc293f8",
-  "command": "npx astro build && npx vitest run --reporter=tap",
+  "timestamp": "2026-11-18T22:21:52.559Z",
+  "gitRev": "315f71c",
+  "command": "bunx astro build && bunx vitest run --reporter=tap",
   "reporter": "tap",
   "exitCode": 0,
   "testsParsed": 28,
   "results": {
     "AC-001": {
       "status": "pass",
-      "testName": "AC-001: um único <h1> cita crates e tempo/produtividade @spec:AC-001 # time=7.00ms",
+      "testName": "AC-001: um único <h1> cita crates e tempo/produtividade @spec:AC-001 # time=5.00ms",
       "method": "tap"
     },
     "AC-002": {
@@ -29,12 +29,12 @@
     },
     "AC-005": {
       "status": "pass",
-      "testName": "AC-005: página exibe economia de 30–40% de material @spec:AC-005 # time=1.00ms",
+      "testName": "AC-005: página exibe economia de 30–40% de material @spec:AC-005 # time=0.00ms",
       "method": "tap"
     },
     "AC-006": {
       "status": "pass",
-      "testName": "AC-006: dados de mercado 95,000 galerias, 3,200 shippers, $2.8 bilhões @spec:AC-006 # time=0.00ms",
+      "testName": "AC-006: dados de mercado 95,000 galerias, 3,200 shippers, $2.8 bilhões @spec:AC-006 # time=1.00ms",
       "method": "tap"
     },
     "AC-007": {
@@ -54,27 +54,27 @@
     },
     "AC-010": {
       "status": "pass",
-      "testName": "AC-010: exatamente um <h1> e nenhum salto de nível de heading @spec:AC-010 # time=3.00ms",
+      "testName": "AC-010: exatamente um <h1> e nenhum salto de nível de heading @spec:AC-010 # time=2.00ms",
       "method": "tap"
     },
     "AC-011": {
       "status": "pass",
-      "testName": "AC-011: todas as <img> têm alt não vazio (ou decorativa com role=presentation) @spec:AC-011 # time=3.00ms",
+      "testName": "AC-011: todas as <img> têm alt não vazio (ou decorativa com role=presentation) @spec:AC-011 # time=1.00ms",
       "method": "tap"
     },
     "AC-012": {
       "status": "pass",
-      "testName": "AC-012: landmarks semânticos com um único <main> @spec:AC-012 # time=1.00ms",
+      "testName": "AC-012: landmarks semânticos com um único <main> @spec:AC-012 # time=0.00ms",
       "method": "tap"
     },
     "AC-013": {
       "status": "pass",
-      "testName": "AC-013: CSS inclui :focus-visible com outline visível (≠ none) @spec:AC-013 # time=3.00ms",
+      "testName": "AC-013: CSS inclui :focus-visible com outline visível (≠ none) @spec:AC-013 # time=1.00ms",
       "method": "tap"
     },
     "AC-014": {
       "status": "pass",
-      "testName": "AC-014: contraste AA — --fg/--bg ≥ 4.5 e --accent/--bg ≥ 3.0 @spec:AC-014 # time=2.00ms",
+      "testName": "AC-014: contraste AA — --fg/--bg ≥ 4.5 e --accent/--bg ≥ 3.0 @spec:AC-014 # time=0.00ms",
       "method": "tap"
     },
     "AC-015": {
@@ -89,7 +89,7 @@
     },
     "AC-017": {
       "status": "pass",
-      "testName": "AC-017: title, meta description e og tags presentes @spec:AC-017 # time=1.00ms",
+      "testName": "AC-017: title, meta description e og tags presentes @spec:AC-017 # time=0.00ms",
       "method": "tap"
     },
     "AC-018": {
