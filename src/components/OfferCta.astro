@@ -1,0 +1,366 @@
+---
+/**
+ * OfferCta — Oferta, trial de 30 dias e CTA de conversão (T-007)
+ * Refs: US-004, AC-008, AC-009, AC-011
+ *
+ * Copy honesta a partir do brief comercial (.spec/features/web-page/brief.md)
+ * e do relatório competitivo Otto 2024 (1754787559-claudes-word-analysis.pdf):
+ *   - 3 opções de compra: Otto Full (cloud), Otto Offline (desktop/air-gapped),
+ *     Layer suggestion (assisted mode)
+ *   - Trial de 30 dias com 3 clientes e assistência em tempo integral
+ *   - Preços rotulados "from" e citados ao relatório; nada inventado
+ */
+---
+
+<section id="offer" class="offer" aria-labelledby="offer-title">
+  <div class="offer-inner">
+    <p class="offer-kicker">Offer &amp; trial</p>
+    <h2 id="offer-title" class="offer-title">See Otto on your own artwork list — free for 30 days</h2>
+    <p class="offer-lede">
+      Pick the way you want to run Otto, put it to work on a real list, and judge it by the hours
+      you get back — not by a sales deck.
+    </p>
+
+    <!-- ============================================================
+         Three ways to buy Otto
+         ============================================================ -->
+    <h3 class="offer-subtitle">Three ways to buy Otto</h3>
+    <ul class="offer-options" role="list">
+      <li class="offer-card">
+        <p class="offer-card-tag">Cloud</p>
+        <h4 class="offer-card-title">Otto Full</h4>
+        <p class="offer-card-copy">
+          The complete Otto experience in the cloud: 3D crate design, artwork-list import and
+          redesign on every revision, quotes out the door in 30–45 minutes.
+        </p>
+        <p class="offer-card-price">
+          from $1,250/mo or $15,000/yr
+          <span class="offer-card-source">Source: Otto competitive report, 2024. Competitors run
+            $485–2,000/mo.</span>
+        </p>
+      </li>
+
+      <li class="offer-card">
+        <p class="offer-card-tag">Desktop · air-gapped</p>
+        <h4 class="offer-card-title">Otto Offline</h4>
+        <p class="offer-card-copy">
+          The same Otto engine on your own machine, for teams that cannot — or will not — put
+          client artwork lists on the public cloud. Works fully air-gapped, inside your network.
+        </p>
+        <p class="offer-card-price offer-card-price--talk">
+          Pricing on request — scoped to your setup when we talk.
+        </p>
+      </li>
+
+      <li class="offer-card">
+        <p class="offer-card-tag">Assisted mode</p>
+        <h4 class="offer-card-title">Layer suggestion</h4>
+        <p class="offer-card-copy">
+          Otto as a layer on top of your current workflow: Otto suggests crate layouts and
+          materials, your team reviews and approves. Assisted, not automatic — you keep the final
+          call on every crate.
+        </p>
+        <p class="offer-card-price offer-card-price--talk">
+          Pricing on request — scoped to your workflow when we talk.
+        </p>
+      </li>
+    </ul>
+
+    <!-- ============================================================
+         30-day trial terms
+         ============================================================ -->
+    <div class="offer-trial" role="note" aria-label="30-day trial terms">
+      <h3 class="offer-trial-title">The 30-day trial, in plain terms</h3>
+      <ul class="offer-trial-list" role="list">
+        <li><strong>30 days</strong> of real use — not a sandbox demo.</li>
+        <li><strong>3 clients</strong> selected with you, worked live during the trial.</li>
+        <li><strong>Full-time assistance</strong> from our team for those 3 clients — we are in the
+          loop until the quotes go out.</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================
+         Objections — compact FAQ
+         ============================================================ -->
+    <h3 class="offer-subtitle">Fair questions, straight answers</h3>
+    <div class="offer-faq">
+      <div class="offer-faq-item">
+        <h4 class="offer-faq-q">Why is Otto premium-priced?</h4>
+        <p class="offer-faq-a">
+          Because it pays for itself. Otto shows a 775% ROI against a competitor average of 200%,
+          and pays back in about 6 weeks. Premium pricing buys back hours — and weekends — every
+          week.
+        </p>
+      </div>
+
+      <div class="offer-faq-item">
+        <h4 class="offer-faq-q">Do we get a discount if we sign now?</h4>
+        <p class="offer-faq-a">
+          Honest answer: it depends on scope, volume and timing. There is no discount to invent on
+          a web page — if there is one to be made, it will be on a call with our commercial team.
+        </p>
+      </div>
+
+      <div class="offer-faq-item">
+        <h4 class="offer-faq-q">Is Grupo Alke using it?</h4>
+        <p class="offer-faq-a">
+          Yes — Grupo Alke is where Otto was born. Four years of fine-art logistics in the
+          commercial trenches (Miami and Brazil) is the exact pain this software was built to kill.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         Final CTA
+         ============================================================ -->
+    <div class="offer-final">
+      <h3 class="offer-final-title">Bring your messiest list. We&rsquo;ll bring the 10 minutes.</h3>
+      <p class="offer-final-copy">
+        One short call, your real artwork list, and a clear answer on whether Otto fits your
+        operation.
+      </p>
+      <a class="offer-cta" href="mailto:j.souza@ottocratesolver.com">Book a 10-minute demo</a>
+      <p class="offer-final-alt">Prefer email? j.souza@ottocratesolver.com</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer {
+    padding: clamp(3rem, 8vw, 6rem) 1.25rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 56, 82, 0.35) 100%);
+    border-top: 1px solid var(--line);
+  }
+
+  .offer-inner {
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .offer-kicker {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 0.75rem;
+  }
+
+  .offer-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    max-width: 22ch;
+    margin-bottom: 1rem;
+  }
+
+  .offer-lede {
+    color: var(--fg-muted);
+    max-width: 62ch;
+    margin-bottom: 2.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .offer-subtitle {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg);
+    border-left: 4px solid var(--accent);
+    padding-left: 0.75rem;
+    margin: 2.5rem 0 1.25rem;
+  }
+
+  /* --- Three buying options -------------------------------------- */
+  .offer-options {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .offer-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 0.5rem);
+    box-shadow: var(--shadow-panel, 0 1.5rem 3rem rgba(0, 0, 0, 0.35));
+  }
+
+  .offer-card-tag {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+
+  .offer-card-title {
+    font-size: 1.5rem;
+    color: var(--fg);
+  }
+
+  .offer-card-copy {
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .offer-card-price {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--fg);
+  }
+
+  .offer-card-price--talk {
+    font-weight: 500;
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+  }
+
+  .offer-card-source {
+    display: block;
+    margin-top: 0.375rem;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--fg-muted);
+  }
+
+  /* --- Trial terms ------------------------------------------------ */
+  .offer-trial {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px dashed var(--accent);
+    border-radius: var(--radius, 0.5rem);
+    background: rgba(252, 0, 122, 0.06);
+  }
+
+  .offer-trial-title {
+    font-size: 1.25rem;
+    color: var(--fg);
+    margin-bottom: 0.75rem;
+  }
+
+  .offer-trial-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--fg-muted);
+  }
+
+  .offer-trial-list strong {
+    color: var(--fg);
+  }
+
+  /* --- FAQ -------------------------------------------------------- */
+  .offer-faq {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .offer-faq-item {
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 0.5rem);
+  }
+
+  .offer-faq-q {
+    font-family: var(--font-condensed);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--fg);
+    margin-bottom: 0.375rem;
+  }
+
+  .offer-faq-a {
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  /* --- Final CTA --------------------------------------------------- */
+  .offer-final {
+    margin-top: 3rem;
+    padding: clamp(2rem, 5vw, 3rem) 1.5rem;
+    text-align: center;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 0.5rem);
+    box-shadow: var(--shadow-panel, 0 1.5rem 3rem rgba(0, 0, 0, 0.35));
+  }
+
+  .offer-final-title {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    max-width: 34ch;
+    margin-inline: auto;
+    margin-bottom: 0.75rem;
+  }
+
+  .offer-final-copy {
+    color: var(--fg-muted);
+    max-width: 52ch;
+    margin-inline: auto;
+    margin-bottom: 1.75rem;
+  }
+
+  /* High-contrast brand CTA: dark #141E30 on pink #FC007A */
+  .offer-cta {
+    display: inline-block;
+    padding: 1.125rem 2.5rem;
+    background: var(--accent);
+    color: #141E30;
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: var(--radius, 0.5rem);
+    border: 2px solid var(--accent);
+    transition: transform 0.15s ease-out, background 0.15s ease-out;
+  }
+
+  .offer-cta:hover {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: #141E30;
+    transform: translateY(-2px);
+  }
+
+  .offer-cta:focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  .offer-final-alt {
+    margin-top: 1.25rem;
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* --- Responsive -------------------------------------------------- */
+  @media (max-width: 768px) {
+    .offer-options {
+      grid-template-columns: 1fr;
+    }
+
+    .offer-cta {
+      display: block;
+      text-align: center;
+      padding: 1rem 1.5rem;
+    }
+  }
+</style>
