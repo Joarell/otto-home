@@ -1,0 +1,12 @@
+{
+  "testCommand": "npx vitest run --reporter=tap",
+  "reporter": "tap",
+  "testGlobs": [
+    "test/**",
+    "src/**/*.test.*",
+    "src/**/*.spec.*"
+  ],
+  "srcGlobs": [
+    "src/**"
+  ]
+}

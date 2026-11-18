@@ -1,0 +1,263 @@
+{
+  "runId": "otto-home-web-page-mwmoajxj",
+  "feature": "web-page",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": [
+    "T-001",
+    "T-002",
+    "T-003",
+    "T-004",
+    "T-005",
+    "T-006",
+    "T-007"
+  ],
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-18 22:08",
+  "branchTrabalho": "spec/web-page",
+  "baseDir": ".spec/features/web-page",
+  "specDir": ".spec",
+  "repoName": "otto-home",
+  "logsDir": "../onp-worktrees/otto-home-web-page-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4",
+      "faixa-5",
+      "faixa-6"
+    ],
+    [
+      "faixa-7"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/web-page-faixa-1",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-001",
+          "titulo": "Setup do Astro e pipeline de build/test",
+          "modelo": "claude-sonnet-5",
+          "esforco": "medium",
+          "arquivos": [
+            "astro.config.mjs",
+            "package.json",
+            "wrangler.toml",
+            "tsconfig.json",
+            "test/index.spec.ts",
+            "src/index.ts",
+            "src/.prettierrc"
+          ],
+          "refs": [
+            "US-006",
+            "AC-016"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/web-page-faixa-2",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-002",
+          "titulo": "Design system da marca (CSS)",
+          "modelo": "claude-sonnet-5",
+          "esforco": "high",
+          "arquivos": [
+            "src/styles/brand.css"
+          ],
+          "refs": [
+            "US-005",
+            "US-006",
+            "US-008",
+            "AC-013",
+            "AC-014",
+            "AC-015",
+            "AC-018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/web-page-faixa-3",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-003",
+          "titulo": "Hero e proposta de valor",
+          "modelo": "claude-sonnet-5",
+          "esforco": "high",
+          "arquivos": [
+            "src/components/Hero.astro"
+          ],
+          "refs": [
+            "US-001",
+            "AC-001",
+            "AC-002",
+            "AC-003",
+            "AC-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/web-page-faixa-4",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-004",
+          "titulo": "Seção ROI / business case",
+          "modelo": "claude-sonnet-5",
+          "esforco": "medium",
+          "arquivos": [
+            "src/components/Roi.astro"
+          ],
+          "refs": [
+            "US-002",
+            "AC-004",
+            "AC-005",
+            "AC-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-5",
+      "branch": "spec/web-page-faixa-5",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-5",
+      "tarefas": [
+        {
+          "id": "T-005",
+          "titulo": "Seção de dados de mercado",
+          "modelo": "claude-sonnet-5",
+          "esforco": "medium",
+          "arquivos": [
+            "src/components/MarketProof.astro"
+          ],
+          "refs": [
+            "US-003",
+            "AC-006",
+            "AC-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-6",
+      "branch": "spec/web-page-faixa-6",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-6",
+      "tarefas": [
+        {
+          "id": "T-006",
+          "titulo": "Storytelling e prova social (Grupo Alke)",
+          "modelo": "claude-sonnet-5",
+          "esforco": "medium",
+          "arquivos": [
+            "src/components/CaseStudy.astro"
+          ],
+          "refs": [
+            "US-003",
+            "AC-007",
+            "AC-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-7",
+      "branch": "spec/web-page-faixa-7",
+      "worktree": "../onp-worktrees/otto-home-web-page-faixa-7",
+      "tarefas": [
+        {
+          "id": "T-007",
+          "titulo": "Oferta, trial e CTA de conversão",
+          "modelo": "claude-sonnet-5",
+          "esforco": "medium",
+          "arquivos": [
+            "src/components/OfferCta.astro"
+          ],
+          "refs": [
+            "US-004",
+            "AC-008",
+            "AC-009",
+            "AC-011"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-008",
+      "titulo": "Montagem da página, landmarks, SEO e navegação",
+      "modelo": "claude-sonnet-5",
+      "esforco": "high",
+      "arquivos": [
+        "src/pages/index.astro",
+        "src/layouts/BaseLayout.astro",
+        "src/components/SiteNav.astro",
+        "src/components/SiteFooter.astro"
+      ],
+      "refs": [
+        "US-001",
+        "US-005",
+        "US-007",
+        "AC-001",
+        "AC-010",
+        "AC-011",
+        "AC-012",
+        "AC-017"
+      ]
+    },
+    {
+      "id": "T-009",
+      "titulo": "Suíte de testes dos critérios de aceite",
+      "modelo": "claude-sonnet-5",
+      "esforco": "high",
+      "arquivos": [
+        "test/home.spec.ts"
+      ],
+      "refs": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "US-004",
+        "US-005",
+        "US-006",
+        "US-007",
+        "US-008",
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-010",
+        "AC-011",
+        "AC-012",
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
