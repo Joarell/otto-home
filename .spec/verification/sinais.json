@@ -5,244 +5,244 @@
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-001",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.716Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-002": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-002",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.716Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-003": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-003",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.716Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-004": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-004",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-005": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-005",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-006": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-006",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-007": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-007",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-008": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-008",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-009": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-009",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-010": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-010",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-011": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-011",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-012": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-012",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-013": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-013",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-014": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-014",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-015": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-015",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.548Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-016": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-016",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.548Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-017": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-017",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.548Z",
+      "gitRev": "9685cdd"
     },
     "AC_SEM_TESTE::web-page::AC-018": {
       "codigo": "AC_SEM_TESTE",
       "feature": "web-page",
       "ref": "AC-018",
-      "ocorrencias": 2,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-18T22:02:25.717Z",
-      "ultimaVez": "2026-11-18T22:03:09.627Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.548Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-001": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-001",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-002": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-002",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-003": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-003",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-004": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-004",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-005": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-005",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-006": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-006",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-007": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-007",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-008": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-008",
-      "ocorrencias": 4,
+      "ocorrencias": 8,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_INEXISTENTE::web-page::T-009": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "web-page",
       "ref": "T-009",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-18T22:03:09.626Z",
-      "ultimaVez": "2026-11-18T22:03:09.626Z",
-      "gitRev": "d6d3188"
+      "ultimaVez": "2026-11-18T22:09:39.547Z",
+      "gitRev": "9685cdd"
     },
     "ARQUIVO_ORFAO::—::src/.prettierrc": {
       "codigo": "ARQUIVO_ORFAO",

@@ -1,0 +1,11 @@
+{
+  "feature": "web-page",
+  "timestamp": "2026-11-18T22:09:39.356Z",
+  "gitRev": "9685cdd",
+  "command": "npx vitest run --reporter=tap",
+  "reporter": "tap",
+  "exitCode": 1,
+  "testsParsed": 0,
+  "results": {},
+  "principles": {}
+}
