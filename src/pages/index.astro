@@ -4,10 +4,50 @@ import '../styles/doop-frame.css';
 import bodyHtml from '../content/doop-body.html?raw';
 import scriptsHtml from '../content/doop-scripts.html?raw';
 
-const title = 'Otto Crate Solver — The list changes. The blueprint holds.';
-const description = 'Otto turns the moving artwork list into a finished, quote-ready crate design in one pass. 1 click, not 2–6 hours. Book a 10-minute demo.';
+const title = 'Otto Crate Solver — Fine-art crate designs in one click';
+const description = 'Otto Crate Solver turns moving artwork lists into finished, quote-ready fine-art crate designs in one click — not 2–6 hours. Manual re-drawing, revision cycles, and quote-ready crate planning, automated.';
 ---
 <BaseLayout title={title} description={description} canonical="https://ottocratesolver.com/">
   <Fragment set:html={bodyHtml} />
   <Fragment set:html={scriptsHtml} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Otto Crate Solver",
+    "applicationCategory": "DesignApplication",
+    "applicationSubCategory": "CAD",
+    "author": {
+      "@type": "Organization",
+      "name": "Otto Infinity Technology Company"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Otto Infinity Technology Company",
+      "url": "https://ottocratesolver.com/"
+    },
+    "description": "Turn moving artwork lists into finished, quote-ready fine-art crate designs in one click.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": "0",
+      "availability": "https://schema.org/InStock",
+      "url": "https://ottocratesolver.com/"
+    },
+    "offers[booking]": {
+      "@type": "Offer",
+      "category": "Demo",
+      "priceCurrency": "USD",
+      "price": "0",
+      "availability": "https://schema.org/InStock",
+      "url": "mailto:j.souza@ottoinfinity.com"
+    },
+    "featureList": [
+      "One-click quote-ready crate design",
+      "Artwork list to crate plan in one pass",
+      "37.5%+ material savings on crates",
+      "6-week payback vs. 6–12 months for competitors",
+      "775% average ROI",
+      "No re-drawing, no guesswork"
+    ]
+  })} />
 </BaseLayout>
