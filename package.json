@@ -11,9 +11,9 @@
     "cf-typegen": "wrangler types"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.5.2",
-    "astro": "^5.18.2",
-    "typescript": "^5.5.2",
+    "@cloudflare/vitest-pool-workers": "^0.5.41",
+    "astro": "^7.4.13",
+    "typescript": "^5.9.3",
     "vitest": "2.0.5",
     "wrangler": "4"
   }

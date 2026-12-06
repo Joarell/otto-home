@@ -15,9 +15,9 @@
 /* --------------------------------------------------------------------------
    Fonts — Google Fonts CDN
    Big Shoulders Stencil Display (display headings), Mitr (body),
-   Saira Semi Condensed (condensed UI/labels).
+   Saira Semi Condensed (condensed UI/labels), Newsreader (italic accent).
    -------------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@500;700;800&family=Mitr:wght@300;400;500;600&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@500;700;800&family=Mitr:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap');
 
 /* ==========================================================================
    1. Design tokens
@@ -43,11 +43,13 @@
   --accent: #FC007A;      /* brand pink — large text / graphics (4.31:1 vs --bg) */
   --accent-2: #FF4DA6;    /* lighter pink — small text on --bg (5.46:1) */
   --line: #BEBBBB;        /* brand gray — borders/dividers/rules */
+  --click: #4FE3FF;       /* cyan "1 click" motif (Doop prototype) */
 
   /* Typography */
   --font-display: 'Big Shoulders Stencil Display', 'Saira Semi Condensed', sans-serif;
   --font-body: 'Mitr', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-condensed: 'Saira Semi Condensed', 'Mitr', sans-serif;
+  --font-serif-italic: 'Newsreader', Georgia, serif;
 
   /* Blueprint grid line colors (subtle whites over the dark background) */
   --blueprint-major: rgba(255, 255, 255, 0.5);   /* 100px major lines */

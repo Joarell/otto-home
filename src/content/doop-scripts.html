@@ -1,0 +1,142 @@
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas = document.getElementById('hero-three');
+const hero = canvas?.closest('section');
+if (canvas && hero) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+  camera.position.set(0, 0.1, 8);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Subtle "crate frame" lines
+  const boxGeo = new THREE.BoxGeometry(3.6, 2.3, 2.2);
+  const edges = new THREE.EdgesGeometry(boxGeo);
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x4fe3ff, transparent: true, opacity: 0.28 });
+  const frameLines = new THREE.LineSegments(edges, lineMat);
+  group.add(frameLines);
+
+  // Inner plane to suggest a blueprint/artwork layer
+  const planeGeo = new THREE.PlaneGeometry(2.6, 1.5, 4, 3);
+  const planeEdges = new THREE.EdgesGeometry(planeGeo);
+  const planeMat = new THREE.LineBasicMaterial({ color: 0xfc007a, transparent: true, opacity: 0.22 });
+  const plane = new THREE.LineSegments(planeEdges, planeMat);
+  plane.rotation.y = -0.28;
+  plane.position.z = 0.1;
+  group.add(plane);
+
+  // Floating particles
+  const count = 90;
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    pos[i * 3] = (Math.random() - 0.5) * 10;
+    pos[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
+    pos[i * 3 + 2] = (Math.random() - 0.5) * 3.5;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pMat = new THREE.PointsMaterial({ color: 0xf5f7fa, size: 0.03, transparent: true, opacity: 0.45 });
+  const points = new THREE.Points(pGeo, pMat);
+  scene.add(points);
+
+  const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(ambient);
+
+  group.position.x = 1.8;
+  group.rotation.x = 0.32;
+  group.rotation.y = -0.45;
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    mouse.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    mouse.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+  });
+  hero.addEventListener('pointerleave', () => { mouse.tx = 0; mouse.ty = 0; });
+
+  function resize() {
+    const w = hero.clientWidth;
+    const h = hero.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let t = 0;
+  function render() {
+    mouse.x += (mouse.tx - mouse.x) * 0.03;
+    mouse.y += (mouse.ty - mouse.y) * 0.03;
+    group.rotation.y = -0.45 + t * 0.12 + mouse.x * 0.18;
+    group.rotation.x = 0.32 + Math.sin(t * 0.6) * 0.04 - mouse.y * 0.08;
+    group.position.y = Math.sin(t * 0.8) * 0.08;
+    points.rotation.y = t * 0.015;
+    points.position.y = Math.sin(t * 0.4) * 0.05;
+    renderer.render(scene, camera);
+  }
+
+  if (reduce) {
+    render();
+  } else {
+    renderer.setAnimationLoop(() => { t += 0.01; render(); });
+  }
+}
+</script>
+
+<script>
+(() => {
+  const fig = document.getElementById('next-move-reveal');
+  const blackout = document.getElementById('next-move-reveal-blackout');
+  const light = document.getElementById('next-move-reveal-light');
+  const hint = document.getElementById('next-move-reveal-hint');
+  if (!fig || !blackout || !light) return;
+
+  const radius = 170;
+  const feather = 70;
+  const setPos = (clientX, clientY) => {
+    const r = fig.getBoundingClientRect();
+    const x = clientX - r.left;
+    const y = clientY - r.top;
+    blackout.style.background = `radial-gradient(circle ${radius + feather}px at ${x}px ${y}px, transparent 0px, transparent ${radius}px, rgba(0,0,0,0.92) ${radius + feather * 0.55}px, #000 ${radius + feather}px)`;
+    light.style.background = `radial-gradient(circle ${radius}px at ${x}px ${y}px, rgba(255,244,214,0.18) 0%, rgba(255,244,214,0.08) 28%, rgba(255,244,214,0.02) 52%, transparent 72%)`;
+    light.style.opacity = '1';
+    if (hint) hint.style.opacity = '0';
+  };
+
+  const reset = () => {
+    blackout.style.background = '#000';
+    light.style.opacity = '0';
+    fig.style.removeProperty('outline');
+    if (hint) hint.style.opacity = '1';
+  };
+
+  const revealAll = () => {
+    blackout.style.background = 'transparent';
+    light.style.background = 'radial-gradient(circle 260px at 50% 50%, rgba(255,255,240,0.18) 0%, rgba(255,255,220,0.08) 30%, transparent 70%)';
+    light.style.opacity = '1';
+    fig.style.outline = '2px solid color-mix(in srgb, var(--color-click) 60%, transparent)';
+    fig.style.outlineOffset = '-2px';
+    if (hint) hint.style.opacity = '0';
+  };
+
+  fig.addEventListener('pointermove', (e) => setPos(e.clientX, e.clientY));
+  fig.addEventListener('pointerenter', (e) => setPos(e.clientX, e.clientY));
+  fig.addEventListener('pointerleave', reset);
+  fig.addEventListener('pointerdown', (e) => { fig.setPointerCapture?.(e.pointerId); setPos(e.clientX, e.clientY); });
+  fig.addEventListener('pointerup', reset);
+  fig.addEventListener('pointercancel', reset);
+  fig.addEventListener('focus', revealAll);
+  fig.addEventListener('blur', reset);
+  fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); revealAll(); } });
+  fig.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { reset(); } });
+  reset();
+})();
+</script>
