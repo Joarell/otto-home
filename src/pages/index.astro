@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/doop-frame.css';
+import bodyHtml from '../content/doop-body.html?raw';
+import scriptsHtml from '../content/doop-scripts.html?raw';
+
+const title = 'Otto Crate Solver — The list changes. The blueprint holds.';
+const description = 'Otto turns the moving artwork list into a finished, quote-ready crate design in one pass. 1 click, not 2–6 hours. Book a 10-minute demo.';
+---
+<BaseLayout title={title} description={description} canonical="https://ottocratesolver.com/">
+  <Fragment set:html={bodyHtml} />
+  <Fragment set:html={scriptsHtml} />
+</BaseLayout>

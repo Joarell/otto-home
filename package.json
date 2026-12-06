@@ -4,14 +4,16 @@
   "private": true,
   "scripts": {
     "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
+    "dev": "astro dev",
     "start": "wrangler dev",
+    "build": "astro build",
     "test": "vitest",
     "cf-typegen": "wrangler types"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.5.2",
-    "typescript": "^5.5.2",
+    "@cloudflare/vitest-pool-workers": "^0.5.41",
+    "astro": "^7.4.14",
+    "typescript": "^5.9.3",
     "vitest": "2.0.5",
     "wrangler": "4"
   }
