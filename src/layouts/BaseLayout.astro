@@ -1,0 +1,95 @@
+---
+// BaseLayout.astro — Otto Crate Solver
+// Shell da página: <head> completo (SEO + social + gtag), skip-link e slot.
+import '../styles/brand.css';
+
+interface Props {
+	title: string;
+	description: string;
+	canonical?: string;
+	ogImage?: string;
+}
+
+const {
+	title,
+	description,
+	canonical = 'https://ottocratesolver.com/',
+	ogImage = 'https://ottocratesolver.com/images/apple-touch-icon.png',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="Otto Infinity Technology Company" />
+		<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+		<meta name="theme-color" content="#141E30" />
+		<link rel="canonical" href={canonical} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Otto Crate Solver" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@OttoInfinity" />
+		<meta name="twitter:creator" content="@OttoInfinity" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png" />
+		<link rel="icon" type="image/svg+xml" href="/images/favicon-new.svg" />
+		<link rel="icon" href="/images/favicon.ico" sizes="any" />
+		<link rel="manifest" href="/site.webmanifest" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="dns-prefetch" href="https://images.pexels.com" />
+
+		<!-- Google tag (gtag.js) -->
+		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-RQ9BZ490XR"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-RQ9BZ490XR');
+		</script>
+
+		<!-- JSON-LD Structured Data -->
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "WebSite",
+			"name": "Otto Crate Solver",
+			"url": "https://ottocratesolver.com/",
+			"potentialAction": {
+				"@type": "SearchAction",
+				"target": {
+					"@type": "EntryPoint",
+					"urlTemplate": "https://ottocratesolver.com/search?q={search_term_string}"
+				},
+				"query-input": "required name=search_term_string"
+			},
+			"publisher": {
+				"@type": "Organization",
+				"name": "Otto Infinity Technology Company",
+				"logo": {
+					"@type": "ImageObject",
+					"url": "https://ottocratesolver.com/images/favicon-new.svg"
+				}
+			}
+		})} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
