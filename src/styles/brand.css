@@ -7,25 +7,27 @@
      1. Design tokens (:root)
      2. Base / reset rules
      3. Global treatments (focus, selection, skip-link, reduced motion)
-   Brand: dark blueprint blue (#141E30 / #003852), pink accent (#FC007A),
+   Brand: dark blueprint blue (#141E30 / #003852), gold accent (#C9A36B),
    brand gray (#BEBBBB). Type: Big Shoulders Stencil Display, Mitr,
    Saira Semi Condensed.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    Fonts — Google Fonts CDN
-   Big Shoulders Stencil Display (display headings), Mitr (body),
-   Saira Semi Condensed (condensed UI/labels), Newsreader (italic accent).
+   Big Shoulders Stencil Display (display headings), Mitr (body), Saira Semi
+   Condensed (condensed UI/labels), Newsreader (italic accent), IBM Plex Mono
+   (list copy), Gotham for paragraph copy (falls back to Montserrat, the
+   closest free match, plus system faces).
    -------------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@500;700;800&family=Mitr:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Mitr:wght@300;400;500;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@1,6..72,500&family=Saira+Semi+Condensed:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&display=swap');
 
 /* ==========================================================================
    1. Design tokens
    Contrast notes (computed vs --bg #141E30, WCAG 2.1 relative luminance):
      --fg        #F5F7FA  → 15.55:1  (AAA for body text)
      --fg-muted  #C9CDD4  → 10.47:1  (AA/AAA for secondary text)
-     --accent    #FC007A  →  4.31:1  (OK for large text / graphics, ≥ 3.0)
-     --accent-2  #FF4DA6  →  5.46:1  (AA for small text)
+     --accent    #C9A36B  →  7.10:1  (AAA — safe for text and graphics)
+     --accent-2  #C9A36B  →  7.10:1  (AAA for small text)
      --line      #BEBBBB  →  8.76:1  (borders, dividers)
    ========================================================================== */
 :root {
@@ -40,14 +42,17 @@
   --fg-muted: #C9CDD4;    /* light gray secondary text on --bg (10.47:1) */
 
   /* Accents */
-  --accent: #FC007A;      /* brand pink — large text / graphics (4.31:1 vs --bg) */
-  --accent-2: #FF4DA6;    /* lighter pink — small text on --bg (5.46:1) */
+  --accent: #C9A36B;      /* brand gold — text / graphics (7.10:1 vs --bg) */
+  --accent-2: #C9A36B;    /* gold highlight — small text / glows (7.10:1 vs --bg) */
   --line: #BEBBBB;        /* brand gray — borders/dividers/rules */
   --click: #4FE3FF;       /* cyan "1 click" motif (Doop prototype) */
 
   /* Typography */
   --font-display: 'Big Shoulders Stencil Display', 'Saira Semi Condensed', sans-serif;
+  --font-title: 'Stardos Stencil', 'Big Shoulders Stencil Display', 'Saira Semi Condensed', sans-serif;
   --font-body: 'Mitr', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-copy: 'Gotham', 'Gotham SSm', 'Gotham Rounded', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-condensed: 'Saira Semi Condensed', 'Mitr', sans-serif;
   --font-serif-italic: 'Newsreader', Georgia, serif;
 
@@ -59,8 +64,9 @@
   --radius: 0.5rem;
   --shadow-panel: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
 
-  /* Base sizing */
-  --base-font-size: 100%; /* 16px; adjusted down on small screens below */
+  /* Base sizing — mobile-first: small screens get the reduced base,
+     min-width: 769px below restores 100%. */
+  --base-font-size: 93.75%; /* ~15px on phones */
 }
 
 /* ==========================================================================
@@ -94,11 +100,11 @@ body {
     linear-gradient(90deg, var(--blueprint-minor) 0.01px, transparent 1px);
   background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll; /* mobile base; min-width: 769px restores fixed */
 
   color: var(--fg);
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.55; /* mobile base; min-width: 769px restores 1.6 */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -142,6 +148,18 @@ a {
 
 a:hover {
   color: var(--fg);
+}
+
+/* Paragraph copy — Gotham, falling back to Montserrat.
+   Display/condensed paragraphs keep their inline font-family, so only plain
+   body paragraphs switch. */
+p {
+  font-family: var(--font-copy);
+}
+
+/* List copy — IBM Plex Mono. */
+li {
+  font-family: var(--font-mono);
 }
 
 /* Headings — display face, tight leading, slight tracking.
@@ -215,18 +233,19 @@ h6 {
 }
 
 /* ==========================================================================
-   4. Responsive base — small screens (AC-015: max-width ≤ 768px)
+   4. Responsive enhancements — larger screens (mobile-first: the bases
+      above already carry the small-screen values)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (min-width: 769px) {
   :root {
-    --base-font-size: 93.75%; /* ~15px — slightly smaller base on phones */
+    --base-font-size: 100%; /* 16px */
   }
 
   body {
-    line-height: 1.55;
-    /* Keep the blueprint grid, but drop the fixed attachment —
+    line-height: 1.6;
+    /* Restore the fixed blueprint attachment on larger screens —
        fixed backgrounds are expensive/janky on mobile GPUs. */
-    background-attachment: scroll;
+    background-attachment: fixed;
   }
 }
 

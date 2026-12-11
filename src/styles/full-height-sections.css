@@ -1,0 +1,11 @@
+/* One section per screen.
+   Every top-level section fills at least the full viewport height and centres
+   its content, so the page reads as a sequence of full screens. Sections with
+   more content than a screen simply grow past it (min-height, never clipped). */
+main > section {
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}

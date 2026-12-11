@@ -1,5 +1,5 @@
 /* Doop prototype frame styles (source: UEdqpyBhV5) */
-:root{--color-ground:#141E30;--color-panel:#003852;--color-panel-deep:#0C2436;--color-accent:#FC007A;--color-accent-soft:#FF4DA6;--color-ink:#F5F7FA;--color-muted:#C9CDD4;--color-line:#BEBBBB;--color-grid-major:rgba(255,255,255,0.5);--color-grid-minor:rgba(255,255,255,0.16);--color-click:#4FE3FF;--radius-panel:8px;--font-stencil:Big Shoulders Stencil Display;--font-body:Mitr;--font-condensed:Saira Semi Condensed;--font-serif-italic:Newsreader;--size-h2:52px;--size-h3:28px;--size-body:17px;--size-label:12px;--tracking-label:0.18em}
+:root{--color-ground:#141E30;--color-panel:#003852;--color-panel-deep:#0C2436;--color-accent:#C9A36B;--color-accent-soft:#C9A36B;--color-ink:#F5F7FA;--color-muted:#C9CDD4;--color-line:#BEBBBB;--color-grid-major:rgba(255,255,255,0.5);--color-grid-minor:rgba(255,255,255,0.16);--color-click:#4FE3FF;--radius-panel:8px;--font-stencil:Big Shoulders Stencil Display;--font-body:Mitr;--font-condensed:Saira Semi Condensed;--font-serif-italic:Newsreader;--size-h2:52px;--size-h3:28px;--size-body:17px;--size-label:12px;--tracking-label:0.18em}
 *{margin:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--color-ground);color:var(--color-ink);font-family:var(--font-body);font-size:var(--size-body);line-height:1.6;overflow-x:hidden}
@@ -26,27 +26,37 @@ a{color:inherit}
 .pulse{animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 40px;border-bottom:1px solid color-mix(in srgb,var(--color-line) 16%,transparent);background:color-mix(in srgb,var(--color-ground) 92%,transparent);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none;padding:0;margin:0;flex-wrap:wrap}
+.nav{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:16px;flex-wrap:wrap;border-bottom:1px solid color-mix(in srgb,var(--color-line) 16%,transparent);background:color-mix(in srgb,var(--color-ground) 92%,transparent);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-links{display:flex;align-items:center;order:3;width:100%;justify-content:flex-start;gap:10px 18px;list-style:none;padding:0;margin:0;flex-wrap:wrap}
 .nav-links a{color:var(--color-muted);text-decoration:none;font-family:var(--font-condensed);font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 0}
 .nav-links a:hover,.nav-links a:focus-visible{color:var(--color-accent-soft)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px;max-width:1200px;margin:0 auto;align-items:center}
-.hero-copy{position:relative;isolation:isolate;padding:28px 28px 24px;border-radius:var(--radius-panel);background:color-mix(in srgb,var(--color-ground) 28%, transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--color-line) 10%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1200px;margin:0 auto;align-items:center}
+.hero-copy{position:relative;isolation:isolate;padding:20px 20px 24px;border-radius:var(--radius-panel);background:color-mix(in srgb,var(--color-ground) 28%, transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--color-line) 10%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.10)}
 .hero-title{font-family:var(--font-stencil);font-weight:800;font-size:clamp(2.6rem,6.5vw,72px);line-height:.98;letter-spacing:-.01em;text-transform:uppercase;margin-top:18px;max-width:640px}
-.trust-row{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:18px;list-style:none;padding:0}
-.trust-row li{font-family:var(--font-condensed);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-muted);display:flex;align-items:center;gap:8px}
+.trust-row{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:18px;list-style:none;padding:0}
+.trust-row li{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-muted);display:flex;align-items:center;gap:8px}
 .trust-row li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-accent) 18%,transparent);flex:0 0 auto}
-.section-pad{padding-left:40px;padding-right:40px}
-@media (max-width: 980px){
-  .nav{padding:16px 20px;flex-wrap:wrap}
-  .nav-links{order:3;width:100%;justify-content:flex-start;gap:10px 18px}
-  .hero-grid{grid-template-columns:1fr;gap:24px}
-  .section-pad{padding-left:20px !important;padding-right:20px !important}
+.section-pad{padding-left:20px;padding-right:20px}
+/* Small-screen bases (mobile-first). Sections without .section-pad get
+   16px side padding; .section-pad sections above override it (class
+   specificity) with 20px, as they did via !important before. */
+section{padding-left:16px;padding-right:16px}
+.hero figure img{max-height:260px}
+
+/* Desktop refinements layered over the mobile bases above. */
+@media (min-width: 641px){
+  section{padding-left:20px;padding-right:20px}
+  .nav{padding:16px 20px;align-items:center}
+  .trust-row{gap:10px 18px}
+  .hero figure img{max-height:360px}
 }
-@media (max-width: 640px){
-  .nav{align-items:flex-start}
-  .hero-copy{padding:20px 18px}
-  .trust-row{gap:8px 14px}
+@media (min-width: 981px){
+  .nav{padding:1.1rem 40px;flex-wrap:nowrap}
+  .nav-links{order:0;width:auto;justify-content:normal;gap:1.6rem}
+  .hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px}
+  .section-pad{padding-left:40px;padding-right:40px}
+  .hero-copy{padding:28px 28px 24px}
+  .hero figure img{max-height:none}
 }
 
 /* Neutralize brand.css body background in favor of Doop frame */
@@ -63,39 +73,117 @@ a:hover{text-decoration-thickness:2px}
   .fade-up,.scan,.draw,.marquee,.pulse{animation:none !important}
 }
 
-/* ==========================================================================
-   Mobile / small-screen improvements
-   The prototype body uses many inline styles; override them under media
-   queries with !important so the layout collapses to a single column,
-   section paddings shrink, and the hero image scales down.
-   ========================================================================== */
-@media (max-width: 980px) {
-  /* Collapse every inline multi-column grid to one column */
-  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-  /* Section horizontal padding: 40px -> 20px on tablets */
-  section { padding-left: 20px !important; padding-right: 20px !important; }
-  /* Hero copy padding tighten */
-  .hero-copy { padding: 20px 20px 24px !important; }
-  /* Hero figure image height cap */
-  .hero figure img { max-height: 360px !important; }
-  /* Cap oversized fixed-height content images */
-  img[style*="height:"] { max-height: 420px !important; }
+/* Mobile-first note: the small-screen overrides that used to live here
+   (grid collapse, section padding, .hero-copy padding, image max-height
+   caps, .btn/.hero/.nav padding) are now mobile bases in the component
+   rules above plus per-element tiers in mobile-first-content.css.
+   The content HTML carries no inline styles any more, so the old
+   [style*="..."] attribute selectors are gone. */
+
+/* Journey hero — arrows, copy and umbrella locked to one row at every width */
+.journey-hero {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 4vw, 88px);
+  max-width: 1400px;
+  margin: 0 auto;
 }
-@media (max-width: 640px) {
-  /* Collapse all remaining inline grids to one column */
-  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
-  /* Section horizontal padding: 40px -> 16px on phones */
-  section { padding-left: 16px !important; padding-right: 16px !important; }
-  /* Hero tighter vertical padding */
-  .hero { padding-top: 32px !important; padding-bottom: 48px !important; }
-  /* Hero image smaller */
-  .hero figure img { max-height: 260px !important; }
-  /* Trust row tighter */
-  .trust-row { gap: 8px 14px !important; }
-  /* Buttons smaller padding */
-  .btn { padding: 0.7rem 1rem !important; }
-  /* Nav tighter */
-  .nav { padding: 16px !important; }
-  /* Stat cards stack (already via grid override) and their labels wrap */
-  .stat { padding: 1rem 1rem !important; }
+.journey-hero-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 640px;
+}
+.journey-mark {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* In the upside grid the arrows anchor the left column, so keep them
+   left-aligned when the grid collapses to a single stacked column. */
+#upside-copy .journey-mark { justify-content: flex-start; }
+.journey-mark svg {
+  display: block;
+  width: 100%;
+  max-width: 48px;
+  height: auto;
+  opacity: 1;
+  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--color-accent) 22%, transparent));
+}
+/* The upside arrows render at 2x the shared journey-mark sizes. */
+#upside-copy .journey-mark svg { max-width: 96px; }
+@media (min-width: 361px) {
+  .journey-mark svg { max-width: 56px; }
+  #upside-copy .journey-mark svg { max-width: 112px; }
+}
+@media (min-width: 421px) {
+  .journey-mark svg { max-width: 100px; }
+  #upside-copy .journey-mark svg { max-width: 200px; }
+}
+@media (min-width: 641px) {
+  .journey-mark svg { max-width: 160px; }
+  #upside-copy .journey-mark svg { max-width: 320px; }
+}
+@media (min-width: 981px) {
+  .journey-mark svg { max-width: 220px; }
+  #upside-copy .journey-mark svg { max-width: 352px; }
+}
+@media (min-width: 1201px) {
+  .journey-mark svg { max-width: 280px; }
+}
+
+/* 07 — crate mark in the right rail; side margins come from .proof-layout (5%) */
+#proof { padding-left: 0 !important; padding-right: 0 !important; }
+.proof-layout {
+  margin-inline: 5%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.proof-mark {
+  order: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.proof-mark svg {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--color-accent) 20%, transparent));
+}
+@media (min-width: 641px) {
+  .proof-mark svg { max-width: 320px; }
+}
+@media (min-width: 981px) {
+  .proof-layout { grid-template-columns: minmax(0, 1fr) 190px; gap: clamp(24px, 3vw, 48px); }
+  .proof-mark { order: 2; justify-content: center; }
+  .proof-mark svg { max-width: 380px; }
+}
+@media (min-width: 1121px) {
+  .proof-layout { grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 380px); }
+}
+
+/* Closing CTA — wine glass mark above the rule, "Ready for your next list?" below it */
+.cta-mark {
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.cta-mark svg {
+  display: block;
+  width: 100%;
+  max-width: 171.6px;
+  height: auto;
+  opacity: 1;
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--color-accent) 20%, transparent));
+}
+@media (min-width: 421px) {
+  .cta-mark svg { max-width: 214.5px; }
+}
+@media (min-width: 641px) {
+  .cta-mark svg { max-width: 292.5px; }
 }

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/doop-frame.css';
+import '../styles/mobile-first-content.css';
+import '../styles/full-height-sections.css';
+import headerHtml from '../content/site-header.html?raw';
+import bodyHtml from '../content/doop-journey.html?raw';
+import footerHtml from '../content/site-footer.html?raw';
+
+const title = 'The Journey — Otto Crate Solver';
+const description =
+	'The full walkthrough of Otto Crate Solver: how a crate is built part by part, how a moving list becomes a plan, what happens when the stakes are high, and what the app does with every work.';
+---
+<BaseLayout title={title} description={description} canonical="https://ottocratesolver.com/journey">
+  <Fragment set:html={headerHtml} />
+  <Fragment set:html={bodyHtml} />
+  <Fragment set:html={footerHtml} />
+</BaseLayout>

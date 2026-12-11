@@ -150,9 +150,9 @@ describe('web-page — remake da home', () => {
 		expect(html).toMatch(/property="og:image"/i);
 	});
 
-	it('AC-018: identidade preservada — blueprint grid, #FC007A, #141E30 @spec:AC-018', () => {
+	it('AC-018: identidade preservada — blueprint grid, #C9A36B, #141E30 @spec:AC-018', () => {
 		expect(cssLower).toMatch(/background-size:\s*100px 100px/);
-		expect(cssLower).toContain('#fc007a');
+		expect(cssLower).toContain('#c9a36b');
 		expect(cssLower).toContain('#141e30');
 	});
 });

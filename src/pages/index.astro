@@ -1,14 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/doop-frame.css';
+import '../styles/mobile-first-content.css';
+import '../styles/full-height-sections.css';
+import headerHtml from '../content/site-header.html?raw';
 import bodyHtml from '../content/doop-body.html?raw';
+import footerHtml from '../content/site-footer.html?raw';
 import scriptsHtml from '../content/doop-scripts.html?raw';
 
 const title = 'Otto Crate Solver — Fine-art crate designs in one click';
 const description = 'Otto Crate Solver turns moving artwork lists into finished, quote-ready fine-art crate designs in one click — not 2–6 hours. Manual re-drawing, revision cycles, and quote-ready crate planning, automated.';
 ---
 <BaseLayout title={title} description={description} canonical="https://ottocratesolver.com/">
+  <Fragment set:html={headerHtml} />
   <Fragment set:html={bodyHtml} />
+  <Fragment set:html={footerHtml} />
   <Fragment set:html={scriptsHtml} />
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
