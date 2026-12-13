@@ -130,6 +130,31 @@ a:hover{text-decoration-thickness:2px}
   .journey-mark svg { max-width: 220px; }
   #upside-copy .journey-mark svg { max-width: 352px; }
 }
+/* THE UPSIDE — breathing room between elements: wider column gaps and a
+   looser vertical rhythm inside the copy and the stats panel. */
+#upside-copy .mf-033 { gap: 60px; }
+#upside-copy .mf-036 { margin-top: 28px; }
+#upside-copy .mf-037 { margin-top: 34px; }
+#upside-copy .mf-038 { padding: 32px 24px 28px; }
+#upside-copy .mf-039 { margin-bottom: 26px; }
+#upside-copy .mf-042 { gap: 24px; }
+#upside-copy .mf-051 { margin-top: 26px; padding-top: 20px; }
+@media (min-width: 641px) {
+  #upside-copy .mf-033 { gap: 72px; }
+}
+@media (min-width: 981px) {
+  /* 48px max here: wider squeezes the panel until its labels wrap. */
+  #upside-copy .mf-033 { gap: 48px; }
+}
+@media (min-width: 1201px) {
+  /* Side margins fixed at 5% (grid width follows from them). */
+  #upside-copy .mf-033 { gap: 48px; margin-inline: 5%; max-width: none; }
+  #upside-copy .mf-038 { padding-inline: 20px; }
+}
+@media (min-width: 1440px) {
+  #upside-copy .mf-033 { gap: 84px; }
+  #upside-copy .mf-038 { padding-inline: 24px; }
+}
 @media (min-width: 1201px) {
   .journey-mark svg { max-width: 280px; }
 }
