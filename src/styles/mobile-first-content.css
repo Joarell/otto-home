@@ -2274,6 +2274,7 @@
 	align-items: start;
 	max-width: none;
 	width: 100%;
+	padding: 2rem 20rem;
 }
 .mf-294.mf-294 {
 	min-width: 0;
@@ -2419,3 +2420,41 @@
 	flex-direction: column;
 	justify-content: center;
 }
+
+.mf-307.mf-307 { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+.mf-315.mf-315 { margin-top: 24px !important; max-width: none; width: 100%; padding: 1rem !important; text-align: center; margin-left: auto !important; margin-right: auto !important; }
+.mf-315.mf-315 .mf-147,
+.mf-315.mf-315 .mf-150 { justify-content: center; }
+.mf-315.mf-315 .mf-149 { margin-left: auto; margin-right: auto; }
+.mf-309.mf-309 { margin-top: 20px; border-top: 1px solid color-mix(in srgb,var(--color-line) 22%,transparent); padding-top: 16px; }
+.mf-310.mf-310 { cursor: pointer; font-family: var(--font-condensed); font-size: 0.84rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent-soft); list-style: none; }
+.mf-310.mf-310::-webkit-details-marker { display: none; }
+.mf-310.mf-310::before { content: '▸ '; color: var(--color-accent); }
+.mf-309[open] > .mf-310.mf-310::before { content: '▾ '; }
+.mf-311.mf-311 { margin-top: 16px; display: grid; gap: 10px; }
+.mf-312.mf-312 { margin-top: 10px; font-family: var(--font-condensed); font-size: 0.84rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink); }
+.mf-313.mf-313 { padding: 18px 0; border-top: 1px solid color-mix(in srgb,var(--color-line) 16%,transparent); }
+.mf-313.mf-313:first-of-type { border-top: none; padding-top: 0; }
+.mf-313 .mf-163 { margin: 0 0 8px; }
+.mf-313 .mf-164 { margin: 0 0 10px; }
+.mf-314.mf-314 { margin-top: 24px; }
+@media (min-width: 981px) {
+  .mf-314.mf-314 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1201px) {
+  .mf-314.mf-314 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.mf-316.mf-316,
+.mf-317.mf-317 {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.mf-316.mf-316 .mf-291,
+.mf-317.mf-317 .mf-291 {
+  border-radius: 0 !important;
+}
+.mf-316.mf-316 .mf-291.mf-291 { background-color: #0c2436 !important; }
+.mf-318.mf-318 .mf-291.mf-291 { background: #101826 !important; }
+.mf-317.mf-317 .mf-291.mf-291 { background-color: #0c2436 !important; }
