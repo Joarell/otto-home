@@ -65,8 +65,8 @@
 
 	<section class="mf-otto-allow" id="otto-allow" data-theme="dark" data-sync-scrollbar="true" data-animate="true"
 		data-snap="true" data-debug="false" style="--start: 0; --hue: 0; --end: 360;">
-		<style>
-			@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@100..900&display=swap');
+<style>
+			@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@100..900&family=Share+Tech+Mono&display=swap');
 			@import url('https://unpkg.com/normalize.css') layer(normalize);
 
 			@layer normalize, base, demo, stick, effect, scrollbar, debug;
@@ -136,11 +136,15 @@
 			}
 
 			@layer effect {
-				.mf-otto-allow {
+				:root {
 					--start: 0;
 					--end: 360;
 					--lightness: 65%;
 					--base-chroma: 0.3;
+				}
+
+				.mf-otto-allow {
+					--lightness: 75%;
 				}
 
 				.mf-otto-allow[data-theme='dark'] {
@@ -252,8 +256,7 @@
 					}
 				}
 
-				.mf-otto-allow h2,
-				.mf-otto-allow li:last-of-type {
+				.mf-otto-allow h2 {
 					background: linear-gradient(canvasText 50%,
 							color-mix(in oklch, canvas, canvasText 25%));
 					background-clip: text;
@@ -262,13 +265,6 @@
 			}
 
 			@layer demo {
-				.mf-otto-allow header {
-					min-height: 100vh;
-					display: flex;
-					place-items: center;
-					width: 100%;
-					padding-inline: 5rem;
-				}
 
 				.mf-otto-allow footer {
 					padding-block: 2rem;
@@ -342,20 +338,21 @@
 					z-index: 1;
 				}
 
-				.mf-otto-allow::before {
-					--size: 45px;
-					--line: color-mix(in hsl, canvasText, transparent 70%);
-					content: '';
-					position: absolute;
-					inset: 0;
-					background: linear-gradient(90deg,
-							var(--line) 1px,
-							transparent 1px var(--size)) 50% 50% / var(--size) var(--size),
-						linear-gradient(var(--line) 1px, transparent 1px var(--size)) 50% 50% / var(--size) var(--size);
-					mask: linear-gradient(-20deg, transparent 50%, white);
-					pointer-events: none;
-					z-index: 0;
-				}
+							.mf-otto-allow::before {
+				--size: 45px;
+				--line: color-mix(in hsl, canvasText, transparent 72%);
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px) 0 0 / var(--size) var(--size),
+					linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size)) 50% 50% / var(--size) var(--size),
+					linear-gradient(var(--line) 1px, transparent 1px var(--size)) 50% 50% / var(--size) var(--size);
+				background-attachment: fixed;
+				mask: linear-gradient(-20deg, transparent 45%, white);
+				pointer-events: none;
+				z-index: 0;
+			}
 
 				/* Utilities */
 				.mf-otto-allow .sr-only {
@@ -401,6 +398,15 @@
 				flex: 1 1 auto;
 				min-width: 0;
 				margin: 0;
+				perspective: 1000px;
+				padding: 0.35rem 0.5rem;
+				background: #181a20;
+				border: 2px solid #282c34;
+				border-radius: 10px;
+				box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.08);
+				width: fit-content;
+				max-width: 100%;
+				justify-self: end;
 			}
 
 			.mf-otto-allow section:first-of-type ul li {
@@ -409,13 +415,45 @@
 				text-align: left;
 				white-space: nowrap;
 				text-wrap: nowrap;
+				line-height: 1.1;
+				position: relative;
+				display: block;
+				width: fit-content;
+				max-width: 100%;
+				padding: 0.1em 0.28em;
+				margin: 0.08em 0;
+				background: linear-gradient(180deg, #2b2f3a 0%, #22252e 49%, #111317 49%, #111317 51%, #1d2028 51%, #252832 100%);
+				border-radius: 5px;
+				box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+				overflow: hidden;
+			}
+			.mf-otto-allow section:first-of-type ul li::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 50%;
+				height: 2px;
+				background: #090a0d;
+				transform: translateY(-50%);
+				box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+				pointer-events: none;
+				z-index: 2;
+			}
+			.mf-otto-allow section:first-of-type ul li::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 35%, transparent 65%, rgba(0,0,0,0.18));
+				pointer-events: none;
 			}
 
 			@media (min-width: 641px) {
-				.mf-otto-allow section:first-of-type {
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-stage {
+					padding-inline: 5rem;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-line {
 					gap: 2rem;
-					padding-left: 5rem;
-					padding-right: 5rem;
 				}
 			}
 
@@ -432,42 +470,293 @@
 				-webkit-text-fill-color: #C9A36B;
 			}
 
-			/* Static Otto logo watermark on the right of .content only, full viewport
-   height, fading out to the left. */
+			/* Static Otto logo watermark on the right of .content only.
+   Absolute so it doesn't affect h2/ul layout; full viewport height. */
 			.mf-otto-allow .content {
 				position: relative;
 				isolation: isolate;
-				overflow: clip;
 			}
-
-			.mf-otto-allow .otto-logo-bg-wrap {
+			.mf-otto-allow .otto-logo-clip {
 				position: absolute;
 				inset: 0;
-				z-index: -1;
+				overflow: clip;
 				pointer-events: none;
-				display: flex;
-				justify-content: flex-end;
-				padding-right: 3%;
+				z-index: -1;
 			}
-
 			.mf-otto-allow .otto-logo-bg {
-				position: fixed;
-				transform: translateX(100%);
+				position: absolute;
 				top: 0;
-				height: 100vh;
+				right: 0;
 				height: 100svh;
 				width: auto;
-				max-width: none;
-				opacity: 0.05;
+				max-width: min(100%, 900px);
+				opacity: 0.12;
+				pointer-events: none;
 				-webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 88%);
 				mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 88%);
 			}
-		</style>
-		<header>
-			<h1 class="fluid" style="height: 452px; flex: 0 0 auto;" data-doop-name="Otto allow" data-doop-id="404gc0"><span
-					class="otto-name">Ot<span style="display:inline-block;transform:scaleX(-1)">t</span>o</span> enables</h1>
-		</header>
+		/* Split-flap board (applied to ul/li content via JS) */
+			.mf-otto-allow .content.fluid.otto-flap-section {
+				min-height: 100svh;
+				align-items: flex-start;
+				padding-bottom: 0;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section .flap-stage {
+				position: relative;
+				top: auto;
+				min-height: 100svh;
+				height: 100svh;
+				display: flex;
+				align-items: center;
+				width: 100%;
+				padding-inline: 1rem;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section .flap-stage-inner {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 1rem;
+				width: 100%;
+				height: 100%;
+			}
+			.flap-stage-inner:last-child {
+				margin-inline: auto;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section .flap-line {
+				display: flex;
+				flex-direction: row;
+				align-items: baseline;
+				justify-content: flex-start;
+				gap: 1rem;
+				width: 100%;
+				flex: 1 1 auto;
+				min-height: 0;
+			}
+			.last-line-flap {
+				display: flex;
+				flex-direction: row;
+				flex-basis: 1;
+				align-items: flex-end;
+				justify-content: flex-end;
+				transform: translate(0%, -12rem);
+				text-align: right;
+				width: 86%;
+				font-family: var(--font-serif-italic);
+				font-size: 2rem;
+				color: var(--click);
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section h1.otto-flap-title {
+				margin: 0;
+				height: auto !important;
+				max-width: 100%;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section .flap-you-block {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-end;
+				align-self: baseline;
+				gap: 0.75rem;
+				flex: 0 0 auto;
+				min-width: 0;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section h2.you-to-fixed {
+				align-self: auto;
+				position: relative;
+				top: auto;
+				margin: 0;
+				font-size: clamp(3.6rem, 8.4vw, 8.4rem);
+				line-height: 1;
+				white-space: nowrap;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section .flap-you-copy {
+				margin: 0;
+				max-width: 100%;
+				text-align: right;
+				font-size: clamp(1rem, 1.6vw, 1.4rem);
+				line-height: 1.4;
+				flex-direction: flex-end;
+			}
+			.mf-otto-allow .content.fluid.otto-flap-section .flap-board {
+				flex: 0 1 auto;
+				min-width: 0;
+				width: max-content;
+				align-self: baseline;
+				height: 21%;
+				align-items: stretch;
+				max-width: 100%;
+				flex-wrap: nowrap;
+				justify-content: flex-start;
+			}
+			.mf-otto-allow .flap-board {
+				--hue: 35;
+				display: inline-flex;
+				flex-wrap: nowrap;
+				gap: 0.25rem;
+				align-items: center;
+				align-self: center;
+				margin: 0;
+				padding: 0.45rem;
+				background: #0f1319;
+				border: 1px solid #232a36;
+				border-radius: 0.5rem;
+				box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+				font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+				font-weight: 800;
+				font-size: inherit;
+				line-height: 1;
+				letter-spacing: 0.02em;
+				perspective: 1000px;
+				max-width: 100%;
+				min-width: 0;
+				flex: 0 1 auto;
+				overflow-x: auto;
+				overflow-y: hidden;
+				scrollbar-width: none;
+				white-space: nowrap;
+			}
+			.mf-otto-allow .flap-board::-webkit-scrollbar { display: none; }
+			.mf-otto-allow .tile {
+				--hue: 35;
+				position: relative;
+				width: 1.84em;
+				height: 100%;
+				font-size: clamp(0.5rem, calc((100vw - 18rem) / (var(--flap-len, 20) * 1.84)), 2rem);
+				background: #171c24;
+				border-bottom: 2px solid oklch(72% 0.22 var(--hue));
+				border-radius: 0.16em;
+				box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+				overflow: hidden;
+				transform-style: preserve-3d;
+				flex: 0 0 auto;
+				perspective: 420px;
+			}
+			/* Metallic pivot pins + dark side cutouts on the center seam */
+			.mf-otto-allow .tile::before {
+				content: '';
+				position: absolute;
+				left: -1px;
+				right: -1px;
+				top: 50%;
+				height: 8px;
+				transform: translateY(-50%);
+				z-index: 6;
+				pointer-events: none;
+				/* Left & right metallic pins sitting inside dark axle notches */
+				background:
+					/* Left metallic pin */
+					radial-gradient(circle at 4px 50%, #94a3b8 0 1.8px, #334155 2px 3px, #090b0e 3.2px 4.5px, transparent 5px),
+					/* Right metallic pin */
+					radial-gradient(circle at calc(100% - 4px) 50%, #94a3b8 0 1.8px, #334155 2px 3px, #090b0e 3.2px 4.5px, transparent 5px);
+			}
+
+			/* Center horizontal axle rod + shadow gap */
+			.mf-otto-allow .tile::after {
+				content: '';
+				position: absolute;
+				left: 4px;
+				right: 4px;
+				top: 50%;
+				height: 2px;
+				transform: translateY(-50%);
+				background: linear-gradient(
+					180deg,
+					rgba(0, 0, 0, 0.95) 0%,
+					rgba(148, 163, 184, 0.25) 50%,
+					rgba(255, 255, 255, 0.08) 100%
+				);
+				z-index: 5;
+				pointer-events: none;
+			}
+			.mf-otto-allow .tile .face {
+				position: absolute;
+				inset: 0;
+				display: grid;
+				place-items: center;
+				overflow: hidden;
+				backface-visibility: hidden;
+				-webkit-backface-visibility: hidden;
+				color: #f8fafc;
+				background: #171c24;
+				font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+				font-weight: 800;
+				font-size: 1em;
+				line-height: 1;
+			}
+			.mf-otto-allow .tile .face span {
+				display: block;
+				width: 100%;
+				text-align: center;
+				line-height: 1;
+				font: inherit;
+				font-size: 1.6em;
+			}
+			/* 4-layer clipping: top halves and bottom halves */
+			.mf-otto-allow .tile .top-static,
+			.mf-otto-allow .tile .top-flap {
+				clip-path: inset(0 0 calc(50% + 1.5px) 0);
+				transform-origin: 50% 50%;
+				z-index: 2;
+				background: linear-gradient(180deg, #2b313b 0%, #1f252e 100%);
+			}
+			.mf-otto-allow .tile .bottom-static,
+			.mf-otto-allow .tile .bottom-flap {
+				clip-path: inset(calc(50% + 1.5px) 0 0 0);
+				transform-origin: 50% 50%;
+				z-index: 1;
+				background: linear-gradient(180deg, #1a1f28 0%, #232a35 100%);
+			}
+			.mf-otto-allow .tile .top-flap { z-index: 4; transform: rotateX(0deg); }
+			.mf-otto-allow .tile .bottom-flap { z-index: 3; transform: rotateX(90deg); }
+			.mf-otto-allow .tile.flip .top-flap {
+				animation: flapFall 150ms var(--d, 0ms) ease-in forwards;
+			}
+			.mf-otto-allow .tile.flip .bottom-flap {
+				animation: flapLand 150ms calc(var(--d, 0ms) + 140ms) ease-out forwards;
+			}
+			@keyframes flapFall {
+				0% { transform: rotateX(0deg); filter: brightness(1); }
+				100% { transform: rotateX(-90deg); filter: brightness(0.5); }
+			}
+			@keyframes flapLand {
+				0% { transform: rotateX(90deg); filter: brightness(0.6); }
+				100% { transform: rotateX(0deg); filter: brightness(1); }
+			}
+			.mf-otto-allow .flap-items {
+				position: absolute !important;
+				width: 1px !important;
+				height: 1px !important;
+				padding: 0 !important;
+				margin: -1px !important;
+				overflow: hidden !important;
+				clip: rect(0, 0, 0, 0) !important;
+				white-space: nowrap !important;
+				border: 0 !important;
+			}
+			.mf-otto-allow .flap-items li {
+				font-family: 'Share Tech Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+			}
+			@media (max-width: 700px) {
+				.mf-otto-allow .content.fluid.otto-flap-section h2.you-to-fixed {
+					font-size: clamp(2.2rem, 12vw, 4.4rem);
+					max-width: 100%;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-board {
+					max-width: 100%;
+					flex-wrap: nowrap;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-line {
+					flex-direction: column;
+					gap: 0.75rem;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.mf-otto-allow .tile.flip .top-flap,
+				.mf-otto-allow .tile.flip .bottom-flap { animation: none !important; transform: none !important; }
+			}
+</style>
 		<main>
+			<section class="content fluid otto-flap-section" style="--flap-count: 24;">
+				<div class="otto-logo-clip" aria-hidden="true">
 				<svg class="otto-logo-bg" viewBox="0 0 647 731" fill="none" xmlns="http://www.w3.org/2000/svg"
 					aria-hidden="true" focusable="false">
 					<g clip-path="url(#otto-logo-clip)">
@@ -479,13 +768,13 @@
 						<path
 							d="M33.4241 294.6V204.2H82.2241V68.2H204.624V562.6C204.624 578.867 209.024 589.8 217.824 595.4C226.624 600.733 241.424 603.4 262.224 603.4C269.424 603.4 276.357 603.267 283.024 603C289.691 602.733 297.157 602.6 305.424 602.6V688.2C299.024 689.8 292.357 690.867 285.424 691.4C278.491 691.933 270.757 692.2 262.224 692.2C197.957 692.2 151.824 681.267 123.824 659.4C96.0908 637.267 82.2241 600.2 82.2241 548.2V294.6H33.4241ZM245.424 294.6V204.2H296.624V294.6H245.424Z"
 							stroke="oklch(0.8496 0.1442 200.90)" stroke-width="3"></path>
-						<path d="M295.171 205.2H247.171V293.2H295.171V205.2Z" stroke="oklch(0.8496 0.1442 200.90)" stroke-width="3">
-						</path>
+						<path d="M295.171 205.2H247.171V293.2H295.171V205.2Z" stroke="oklch(0.8496 0.1442 200.90)"
+							stroke-width="3"></path>
 						<path
 							d="M616.902 204.2V294.6H568.102V548.2C568.102 600.2 554.235 637.267 526.502 659.4C498.502 681.267 452.369 692.2 388.102 692.2C379.569 692.2 371.835 691.933 364.902 691.4C357.969 690.867 351.302 689.8 344.902 688.2V602.6C353.169 602.6 360.635 602.733 367.302 603C373.969 603.267 380.902 603.4 388.102 603.4C408.902 603.4 423.702 600.733 432.502 595.4C441.302 589.8 445.702 578.867 445.702 562.6V68.2H568.102V204.2H616.902Z"
 							stroke="oklch(0.8496 0.1442 200.90)" stroke-width="3"></path>
-						<path d="M404.902 204.2V294.6H353.702V204.2H404.902Z" stroke="oklch(0.8496 0.1442 200.90)" stroke-width="3">
-						</path>
+						<path d="M404.902 204.2V294.6H353.702V204.2H404.902Z" stroke="oklch(0.8496 0.1442 200.90)"
+							stroke-width="3"></path>
 					</g>
 					<defs>
 						<clipPath id="otto-logo-clip">
@@ -493,11 +782,24 @@
 						</clipPath>
 					</defs>
 				</svg>
-			<section class="content fluid">
-				<h2 class="you-to-fixed"><span aria-hidden="true">you to&nbsp;</span>
-					<span class="sr-only">you can do things.</span>
-				</h2>
-				<ul aria-hidden="true" style="--count: 23">
+				</div>
+				<div class="flap-stage">
+					<div class="flap-stage-inner">
+						<h1 class="fluid otto-flap-title" data-doop-name="Otto allow" data-doop-id="404gc0"><span class="otto-name">Ot<span style="display:inline-block;transform:scaleX(-1)">t</span>o</span> enables</h1>
+						<div class="flap-line">
+							<div class="flap-you-block">
+								<h2 class="you-to-fixed"><span aria-hidden="true">you to&nbsp;</span>
+									<span class="sr-only">you can do things.</span>
+								</h2>
+							</div>
+							<div class="flap-board" id="flapBoard" aria-live="polite" aria-atomic="true"></div>
+						</div>
+						<div class="last-line-flap">
+							<div class="">The workflow you've always dreamed of.<br>Just a click away.</div>
+						</div>
+					</div>
+				</div>
+				<ul class="flap-items" aria-hidden="true" style="--count: 24">
 					<li style="--i: 0">design.</li>
 					<li style="--i: 1">prototype.</li>
 					<li style="--i: 2">solve.</li>
@@ -525,116 +827,170 @@
 				</ul>
 			</section>
 		</main>
+
 		<script type="module">
-
-			import gsap from 'https://esm.sh/gsap@3.12.0';
-			import {ScrollTrigger} from 'https://esm.sh/gsap@3.12.0/ScrollTrigger';
-
-			const config = {
-				theme: 'dark',
-				animate: true,
-				snap: true,
-				start: gsap.utils.random(0, 100, 1),
-				end: gsap.utils.random(900, 1000, 1),
-				scroll: true,
-				debug: false,
-			};
-
-			let items;
-			let scrollerScrub;
-			let dimmerScrub;
-			let chromaEntry;
-			let chromaExit;
-
-			const supportsScrollTimeline = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
-
 			const root = document.querySelector('.mf-otto-allow');
-			if (!root) throw new Error('mf-otto-allow root not found');
-			const update = () => {
-				root.dataset.theme = config.theme;
-				root.dataset.syncScrollbar = config.scroll;
-				root.dataset.animate = config.animate;
-				root.dataset.snap = config.snap;
-				root.dataset.debug = config.debug;
-				root.style.setProperty('--start', config.start);
-				root.style.setProperty('--hue', config.start);
-				root.style.setProperty('--end', config.end);
+			const items = root ? [...root.querySelectorAll('.flap-items li')].map((n) => (n.textContent || '').trim().toUpperCase()) : [];
+			const board = document.getElementById('flapBoard');
+			if (root && board && items.length) {
+				const len = Math.max(...items.map((w) => w.length));
+				const chars = (str) => str.padEnd(len, ' ').slice(0, len).split('');
+				board.style.setProperty('--flap-len', String(len));
+				const section = root.querySelector('.otto-flap-section');
+				const tiles = Array.from({ length: len }, (_, i) => {
+					const tile = document.createElement('div');
+					tile.className = 'tile';
+					tile.style.setProperty('--i', i);
 
-				if (!config.animate) {
-					chromaEntry?.scrollTrigger?.disable(true, false);
-					chromaExit?.scrollTrigger?.disable(true, false);
-					dimmerScrub?.disable(true, false);
-					scrollerScrub?.disable(true, false);
-					gsap.set(items, {opacity: 1});
-					gsap.set(root, {'--chroma': 0});
-				} else if (!supportsScrollTimeline) {
-					gsap.set(items, {opacity: (i) => (i !== 0 ? 0.2 : 1)});
-					dimmerScrub?.enable(true, true);
-					scrollerScrub?.enable(true, true);
-					chromaEntry?.scrollTrigger?.enable(true, true);
-					chromaExit?.scrollTrigger?.enable(true, true);
-				} else {
-					// CSS scroll-driven animations handle the effect; clear any inline overrides.
-					gsap.set(items, {clearProps: 'opacity'});
-					gsap.set(root, {'--chroma': 0});
-				}
-			};
+					const mk = (cls) => {
+						const face = document.createElement('div');
+						face.className = `face ${cls}`;
+						const span = document.createElement('span');
+						face.appendChild(span);
+						return { face, span };
+					};
 
-			// run immediately so data-attrs/CSS vars are set even if controls fail to load
-			items = gsap.utils.toArray('.mf-otto-allow ul li');
-			update();
+					const topStatic = mk('top top-static');
+					const bottomStatic = mk('bottom bottom-static');
+					const topFlap = mk('top top-flap');
+					const bottomFlap = mk('bottom bottom-flap');
 
-
-			// backfill the scroll functionality with GSAP only when CSS scroll timelines are unsupported
-			if (!supportsScrollTimeline) {
-				gsap.registerPlugin(ScrollTrigger);
-				gsap.set(items, {opacity: (i) => (i !== 0 ? 0.2 : 1)});
-				const dimmer = gsap
-					.timeline()
-					.to(items.slice(1), {opacity: 1, stagger: 0.5})
-					.to(items.slice(0, items.length - 1), {opacity: 0.2, stagger: 0.5}, 0);
-
-				dimmerScrub = ScrollTrigger.create({
-					trigger: items[0],
-					endTrigger: items[items.length - 1],
-					start: 'center center',
-					end: 'center center',
-					animation: dimmer,
-					scrub: 0.2,
+					tile.append(topStatic.face, bottomStatic.face, topFlap.face, bottomFlap.face);
+					board.appendChild(tile);
+					return { tile, topStatic, bottomStatic, topFlap, bottomFlap, char: ' ', flipping: false };
 				});
 
-				const scroller = gsap.timeline().fromTo(
-					root,
-					{'--hue': config.start},
-					{'--hue': config.end, ease: 'none'}
-				);
+				const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				const put = (part, c) => {
+					const v = c === ' ' ? '\u00A0' : c;
+					part.span.textContent = v;
+				};
+				const setChar = (t, c) => {
+					put(t.topStatic, c);
+					put(t.bottomStatic, c);
+					put(t.topFlap, c);
+					put(t.bottomFlap, c);
+					t.char = c;
+				};
 
-				scrollerScrub = ScrollTrigger.create({
-					trigger: items[0],
-					endTrigger: items[items.length - 1],
-					start: 'center center',
-					end: 'center center',
-					animation: scroller,
-					scrub: 0.2,
-				});
+				const setWord = (word) => {
+					const next = chars(word);
+					tiles.forEach((t, i) => {
+						const c = next[i] || ' ';
+						t.flipping = false;
+						t.topFlap.face.classList.remove('flip-out');
+						t.bottomFlap.face.classList.remove('flip-in');
+						setChar(t, c);
+					});
+				};
 
-				chromaEntry = gsap.fromTo(
-					root,
-					{'--chroma': 0},
-					{'--chroma': 0.3, ease: 'none', scrollTrigger: {scrub: 0.2, trigger: items[0], start: 'center center+=40', end: 'center center'}}
-				);
+				const setHue = (index) => {
+					const hue = 35 + (300 * (index / Math.max(items.length - 1, 1)));
+					board.style.setProperty('--hue', String(hue.toFixed(1)));
+					tiles.forEach((t) => t.tile.style.setProperty('--hue', String(hue.toFixed(1))));
+				};
 
-				chromaExit = gsap.fromTo(
-					root,
-					{'--chroma': 0.3},
-					{'--chroma': 0, ease: 'none', scrollTrigger: {scrub: 0.2, trigger: items[items.length - 2], start: 'center center', end: 'center center-=40'}}
-				);
-			} else {
-				// Ensure no leftover inline opacity fights the CSS animation.
-				gsap.set(items, {clearProps: 'opacity'});
-				gsap.set(root, {'--chroma': 0});
+				const flipTo = (word, itemIndex = idx) => {
+					const next = chars(word);
+					setHue(itemIndex);
+					tiles.forEach((t, i) => {
+						const c = next[i] || ' ';
+						if (t.char === c || t.flipping) return;
+						const old = t.char;
+						t.flipping = true;
+						t.char = c;
+
+						// static faces show the target behind the flaps
+						put(t.topStatic, c);
+						put(t.bottomStatic, old);
+						// flaps animate from old -> new
+						put(t.topFlap, old);
+						put(t.bottomFlap, c);
+
+						t.tile.classList.remove('flip');
+						t.topFlap.face.classList.remove('flip-out');
+						t.bottomFlap.face.classList.remove('flip-in');
+						t.tile.style.setProperty('--d', `${Math.min(i * 12, 120)}ms`);
+						void t.tile.offsetWidth; // restart animation
+
+						if (prefersReduced) {
+							setChar(t, c);
+							t.flipping = false;
+							return;
+						}
+
+						t.tile.classList.add('flip');
+						t.topFlap.face.classList.add('flip-out');
+						t.bottomFlap.face.classList.add('flip-in');
+
+						t.topFlap.face.addEventListener('animationend', () => {
+							t.topFlap.face.classList.remove('flip-out');
+							put(t.topFlap, c);
+						}, { once: true });
+						t.bottomFlap.face.addEventListener('animationend', () => {
+							t.bottomFlap.face.classList.remove('flip-in');
+							t.tile.classList.remove('flip');
+							put(t.bottomStatic, c);
+							t.flipping = false;
+						}, { once: true });
+					});
+				};
+
+				let idx = 0;
+				setWord(items[0]);
+				setHue(0);
+
+				let acc = 0;
+				const threshold = 60;
+				const clampIdx = (v) => Math.min(items.length - 1, Math.max(0, v));
+
+				const showIdx = (next) => {
+					next = clampIdx(next);
+					if (next === idx) return false;
+					idx = next;
+					flipTo(items[idx], idx);
+					return true;
+				};
+
+				const inView = () => {
+					if (!section) return false;
+					const r = section.getBoundingClientRect();
+					return r.top < window.innerHeight * 0.75 && r.bottom > window.innerHeight * 0.25;
+				};
+
+				const onWheel = (e) => {
+					if (!section || !inView()) return;
+					const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+					if (!dir) return;
+					// allow normal page scroll at edges
+					if ((dir > 0 && idx >= items.length - 1) || (dir < 0 && idx <= 0)) return;
+					e.preventDefault();
+					acc += e.deltaY;
+					if (Math.abs(acc) < threshold) return;
+					const step = acc > 0 ? 1 : -1;
+					acc = 0;
+					showIdx(idx + step);
+				};
+
+				let touchY = null;
+				const onTouchStart = (e) => { touchY = e.touches?.[0]?.clientY ?? null; };
+				const onTouchMove = (e) => {
+					if (!section || !inView() || touchY == null) return;
+					const y = e.touches?.[0]?.clientY ?? touchY;
+					const dy = touchY - y;
+					const dir = dy > 0 ? 1 : dy < 0 ? -1 : 0;
+					if (!dir) return;
+					if ((dir > 0 && idx >= items.length - 1) || (dir < 0 && idx <= 0)) return;
+					if (Math.abs(dy) < 24) return;
+					e.preventDefault();
+					touchY = y;
+					showIdx(idx + dir);
+				};
+
+				section?.addEventListener('wheel', onWheel, { passive: false });
+				section?.addEventListener('touchstart', onTouchStart, { passive: true });
+				section?.addEventListener('touchmove', onTouchMove, { passive: false });
 			}
-
 		</script>
 	</section>
 
