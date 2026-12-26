@@ -76,6 +76,7 @@
 	padding-top: 32px;
 	padding-bottom: 48px;
 	background-color: #0c2436;
+	min-height: 86svh;
 }
 .mf-010.mf-010 {
 	position: absolute;
@@ -112,7 +113,7 @@
 	z-index: 0;
 	pointer-events: none;
 }
-.mf-013.mf-013 {
+.mf-013 {
 	position: relative;
 	z-index: 1;
 }
