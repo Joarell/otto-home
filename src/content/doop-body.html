@@ -580,7 +580,7 @@
 				min-width: 0;
 				width: max-content;
 				align-self: baseline;
-				height: 21%;
+				height: 23.1%;
 				align-items: stretch;
 				max-width: 100%;
 				flex-wrap: nowrap;
@@ -735,17 +735,63 @@
 				font-family: 'Share Tech Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 			}
 			@media (max-width: 700px) {
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-stage {
+					padding-inline: 0.5rem;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-stage-inner {
+					container-type: inline-size;
+					gap: 0.5rem;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section h1.otto-flap-title {
+					font-size: clamp(2.2rem, 11vw, 4.4rem);
+				}
 				.mf-otto-allow .content.fluid.otto-flap-section h2.you-to-fixed {
 					font-size: clamp(2.2rem, 12vw, 4.4rem);
 					max-width: 100%;
 				}
-				.mf-otto-allow .content.fluid.otto-flap-section .flap-board {
-					max-width: 100%;
-					flex-wrap: nowrap;
-				}
 				.mf-otto-allow .content.fluid.otto-flap-section .flap-line {
 					flex-direction: column;
-					gap: 0.75rem;
+					justify-content: center;
+					gap: 0.5rem;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .flap-board {
+					width: 100%;
+					height: auto;
+					max-width: 100%;
+					flex-wrap: nowrap;
+					gap: 0.08rem;
+					padding: 0.2rem;
+					overflow-x: clip;
+					justify-content: center;
+					align-items: center;
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .tile {
+					height: 3em;
+					border-bottom-width: 1px;
+					font-size: clamp(
+						0.28rem,
+						calc(
+							(100cqw - (var(--flap-len, 20) - 1) * 0.08rem - 0.6rem) /
+								(var(--flap-len, 20) * 1.84)
+						),
+						0.8rem
+					);
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .tile::before {
+					height: 0.8em;
+					background:
+						radial-gradient(circle at 0.45em 50%, #94a3b8 0 0.2em, #334155 0.23em 0.36em, #090b0e 0.38em 0.5em, transparent 0.55em),
+						radial-gradient(circle at calc(100% - 0.45em) 50%, #94a3b8 0 0.2em, #334155 0.23em 0.36em, #090b0e 0.38em 0.5em, transparent 0.55em);
+				}
+				.mf-otto-allow .content.fluid.otto-flap-section .tile::after {
+					left: 0.45em;
+					right: 0.45em;
+					height: 0.22em;
+				}
+				.last-line-flap {
+					transform: translate(0%, -4rem);
+					width: 100%;
+					font-size: clamp(1.25rem, 5.5vw, 2rem);
 				}
 			}
 			@media (prefers-reduced-motion: reduce) {
